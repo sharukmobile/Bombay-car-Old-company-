@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bombay Old Car Company</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">🚗 Bombay <span>Old Car</span> Company</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#cars">Cars</a>
+    <a href="#emi">EMI</a>
+    <a href="#sell">Sell Car</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <h1>Buy &amp; Sell Certified Used Cars in Mumbai</h1>
+  <p>Trusted since 1995 &bull; 200-point inspection &bull; Free RC transfer</p>
+  <a href="#cars" class="btn">Browse Cars</a>
+  <div class="stats">
+    <div><b id="c1">0</b><span>Cars Sold</span></div>
+    <div><b id="c2">0</b><span>Happy Customers</span></div>
+    <div><b id="c3">0</b><span>Years of Trust</span></div>
+  </div>
+</section>
+
+<section id="cars" class="section">
+  <h2>Our Cars</h2>
+  <div class="filters">
+    <input type="text" id="search" placeholder="Search car name...">
+    <select id="brand"><option value="all">All Brands</option></select>
+    <select id="price">
+      <option value="all">Any Price</option>
+      <option value="300000">Under ₹3 Lakh</option>
+      <option value="600000">Under ₹6 Lakh</option>
+      <option value="1000000">Under ₹10 Lakh</option>
+    </select>
+    <select id="sort">
+      <option value="none">Sort By</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+    </select>
+  </div>
+  <p id="count" class="count"></p>
+  <div id="carGrid" class="grid"></div>
+</section>
+
+<section id="emi" class="section alt">
+  <h2>EMI Calculator</h2>
+  <div class="card form">
+    <label>Car Price (₹)</label>
+    <input type="number" id="emiPrice" value="500000">
+    <label>Down Payment (₹)</label>
+    <input type="number" id="emiDown" value="100000">
+    <label>Interest Rate (% per year)</label>
+    <input type="number" id="emiRate" value="9">
+    <label>Tenure (years)</label>
+    <input type="number" id="emiYears" value="3">
+    <button class="btn" id="emiBtn">Calculate EMI</button>
+    <div id="emiResult" class="result"></div>
+  </div>
+</section>
+
+<section id="sell" class="section">
+  <h2>Sell Your Car</h2>
+  <div class="card form">
+    <label>Your Name</label>
+    <input type="text" id="sName" placeholder="Enter full name">
+    <label>Mobile Number</label>
+    <input type="text" id="sPhone" placeholder="10 digit number">
+    <label>Car Model &amp; Year</label>
+    <input type="text" id="sCar" placeholder="e.g. Maruti Swift 2016">
+    <label>Expected Price (₹)</label>
+    <input type="number" id="sPrice" placeholder="e.g. 350000">
+    <button class="btn" id="sellBtn">Get Free Quote</button>
+    <div id="sellMsg" class="result"></div>
+  </div>
+</section>
+
+<section id="contact" class="section alt">
+  <h2>Contact Us</h2>
+  <div class="contact">
+    <p>📍 Lamington Road, Grant Road, Mumbai - 400007</p>
+    <p>📞 +91 98765 43210</p>
+    <p>✉️ info@bombayoldcar.com</p>
+    <p>🕘 Mon - Sat : 10 AM to 8 PM</p>
+  </div>
+</section>
+
+<footer>© 2026 Bombay Old Car Company. All rights reserved.</footer>
+
+<div id="modal" class="modal">
+  <div class="modal-box">
+    <span id="closeModal" class="close">&times;</span>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
