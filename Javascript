@@ -1,0 +1,119 @@
+// ---------- Car Data ----------
+const cars = [
+  {id:1,name:"Maruti Swift VXi",brand:"Maruti",year:2016,km:48000,fuel:"Petrol",owner:"1st",price:380000,color:"#ef4444",icon:"🚗"},
+  {id:2,name:"Hyundai i20 Sportz",brand:"Hyundai",year:2017,km:52000,fuel:"Petrol",owner:"1st",price:450000,color:"#3b82f6",icon:"🚙"},
+  {id:3,name:"Honda City VX",brand:"Honda",year:2015,km:70000,fuel:"Diesel",owner:"2nd",price:520000,color:"#10b981",icon:"🚘"},
+  {id:4,name:"Maruti Alto 800",brand:"Maruti",year:2014,km:60000,fuel:"Petrol",owner:"2nd",price:185000,color:"#f59e0b",icon:"🚗"},
+  {id:5,name:"Toyota Innova Crysta",brand:"Toyota",year:2018,km:80000,fuel:"Diesel",owner:"1st",price:1450000,color:"#6366f1",icon:"🚐"},
+  {id:6,name:"Tata Nexon XZ",brand:"Tata",year:2019,km:35000,fuel:"Petrol",owner:"1st",price:780000,color:"#ec4899",icon:"🚙"},
+  {id:7,name:"Hyundai Creta SX",brand:"Hyundai",year:2017,km:65000,fuel:"Diesel",owner:"1st",price:920000,color:"#14b8a6",icon:"🚙"},
+  {id:8,name:"Maruti Wagon R",brand:"Maruti",year:2013,km:75000,fuel:"CNG",owner:"2nd",price:240000,color:"#8b5cf6",icon:"🚗"}
+];
+
+const $ = id => document.getElementById(id);
+const rupee = n => "₹" + n.toLocaleString("en-IN");
+
+// ---------- Section 1: Animated counters ----------
+function animateCount(id, target, step) {
+  let n = 0;
+  const t = setInterval(() => {
+    n += step;
+    if (n >= target) { n = target; clearInterval(t); }
+    $(id).textContent = n.toLocaleString("en-IN") + "+";
+  }, 20);
+}
+animateCount("c1", 5000, 100);
+animateCount("c2", 4500, 90);
+animateCount("c3", 30, 1);
+
+// ---------- Section 2: Show, search, filter, sort ----------
+[...new Set(cars.map(c => c.brand))].forEach(b => {
+  $("brand").innerHTML += `<option value="${b}">${b}</option>`;
+});
+
+function showCars() {
+  const text = $("search").value.toLowerCase();
+  const brand = $("brand").value;
+  const price = $("price").value;
+  const sort = $("sort").value;
+
+  let list = cars.filter(c =>
+    c.name.toLowerCase().includes(text) &&
+    (brand === "all" || c.brand === brand) &&
+    (price === "all" || c.price <= Number(price))
+  );
+  if (sort === "low") list.sort((a, b) => a.price - b.price);
+  if (sort === "high") list.sort((a, b) => b.price - a.price);
+
+  $("count").textContent = list.length + " car(s) found";
+  $("carGrid").innerHTML = list.map(c => `
+    <div class="car">
+      <div class="car-img" style="background:${c.color}22">${c.icon}</div>
+      <div class="car-info">
+        <h3>${c.name}</h3>
+        <p>${c.year} • ${c.km.toLocaleString("en-IN")} km • ${c.fuel}</p>
+        <p>${c.owner} Owner</p>
+        <div class="price">${rupee(c.price)}</div>
+        <button onclick="openModal(${c.id})">View Details</button>
+      </div>
+    </div>`).join("") || "<p style='text-align:center'>No cars match your search.</p>";
+}
+["search","brand","price","sort"].forEach(id => $(id).addEventListener("input", showCars));
+showCars();
+
+// ---------- Section 3: Car details popup ----------
+function openModal(id) {
+  const c = cars.find(x => x.id === id);
+  $("modalBody").innerHTML = `
+    <h3>${c.icon} ${c.name}</h3>
+    <p><b>Brand:</b> ${c.brand}</p>
+    <p><b>Year:</b> ${c.year}</p>
+    <p><b>KM Driven:</b> ${c.km.toLocaleString("en-IN")} km</p>
+    <p><b>Fuel:</b> ${c.fuel}</p>
+    <p><b>Owner:</b> ${c.owner}</p>
+    <p><b>Price:</b> ${rupee(c.price)}</p>
+    <p style="margin-top:12px">✔ 200-point inspection done<br>✔ Free RC transfer<br>✔ 6 months warranty</p>`;
+  $("modal").classList.add("show");
+}
+$("closeModal").onclick = () => $("modal").classList.remove("show");
+window.onclick = e => { if (e.target === $("modal")) $("modal").classList.remove("show"); };
+
+// ---------- Section 4: EMI calculator ----------
+$("emiBtn").onclick = () => {
+  const loan = Number($("emiPrice").value) - Number($("emiDown").value);
+  const r = Number($("emiRate").value) / 12 / 100;
+  const n = Number($("emiYears").value) * 12;
+  const box = $("emiResult");
+  if (loan <= 0 || r <= 0 || n <= 0) {
+    box.className = "result err";
+    box.textContent = "Please enter valid values.";
+    return;
+  }
+  const emi = loan * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+  const total = emi * n;
+  box.className = "result ok";
+  box.innerHTML = `Loan Amount: <b>${rupee(Math.round(loan))}</b><br>
+    Monthly EMI: <b>${rupee(Math.round(emi))}</b><br>
+    Total Interest: <b>${rupee(Math.round(total - loan))}</b><br>
+    Total Payment: <b>${rupee(Math.round(total))}</b>`;
+};
+$("emiBtn").click();
+
+// ---------- Section 5: Sell car form validation ----------
+$("sellBtn").onclick = () => {
+  const name = $("sName").value.trim();
+  const phone = $("sPhone").value.trim();
+  const car = $("sCar").value.trim();
+  const price = $("sPrice").value;
+  const box = $("sellMsg");
+  if (!name || !car || !price) {
+    box.className = "result err";
+    box.textContent = "Please fill all the fields.";
+  } else if (!/^[6-9]\d{9}$/.test(phone)) {
+    box.className = "result err";
+    box.textContent = "Enter a valid 10 digit mobile number.";
+  } else {
+    box.className = "result ok";
+    box.textContent = `Thank you ${name}! We will call you on ${phone} with a quote for your ${car}.`;
+  }
+};
